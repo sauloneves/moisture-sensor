@@ -43,8 +43,6 @@ for model_name, model in models.items():
 # Save predictions
 predictions_df = pd.DataFrame(all_predictions)
 predictions_df.to_csv("model_predictions_less.csv", index=False)
-
-# Group predictions (every 5 iterations)
 grouped_means = predictions_df[["True Value", "Predicted Value"]].groupby(predictions_df.index // 5).mean()
 grouped_means["Model"] = predictions_df["Model"][::5].reset_index(drop=True)
 grouped_means = grouped_means[["Model", "True Value", "Predicted Value"]]
